@@ -313,7 +313,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].product_slug` | string |  |
 | `results[].short_description` | string |  |
 | `pagination` | object |  |
-| `pagination.next` | object |  |
+| `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | integer |  |
