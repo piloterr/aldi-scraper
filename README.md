@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Aldi Product API](#aldi-product-api) | `/v2/aldi/product` | 1 | Aldi Product API |
-| [Aldi Search API](#aldi-search-api) | `/v2/aldi/search` | 1 | Aldi Search API |
+| [Aldi Product API](#aldi-product-api) | `/v2/aldi/product` | 100 | Aldi Product API |
+| [Aldi Search API](#aldi-search-api) | `/v2/aldi/search` | 100 | Aldi Search API |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Aldi Product API: fetch full product page data from an Aldi URL or path slug. Returns pricing, images, description, category and cooling flags.
 
-`GET | POST https://api.piloterr.com/v2/aldi/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/aldi/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -175,7 +175,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Aldi Search API: list products from an Aldi category page URL or path across FR, DE, NL and Canarias shops. Returns prices, thumbnails and pagination.
 
-`GET | POST https://api.piloterr.com/v2/aldi/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/aldi/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -361,7 +361,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/aldi/product` **1**, `/v2/aldi/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/aldi/product` **100**, `/v2/aldi/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Aldi API return?
 
