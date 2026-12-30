@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("fiches-produits/filets-danchois-marines-6806.html");
+        String query = "query=" + enc("https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/aldi/product?" + query))

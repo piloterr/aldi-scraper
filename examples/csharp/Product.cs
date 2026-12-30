@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("fiches-produits/filets-danchois-marines-6806.html");
+    "query=" + Uri.EscapeDataString("https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/aldi/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

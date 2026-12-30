@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "fiches-produits/filets-danchois-marines-6806.html")
+	params.Set("query", "https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/aldi/product?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

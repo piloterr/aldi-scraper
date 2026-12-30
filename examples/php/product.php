@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'fiches-produits/filets-danchois-marines-6806.html',
+    'query' => 'https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/aldi/product?' . $params);

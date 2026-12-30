@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Aldi Scraper API by Piloterr – scrape Aldi data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=aldi-scraper"><img src="images/banner.png" alt="Aldi Scraper API by Piloterr – scrape Aldi data as JSON" width="100%"></a>
 </p>
 
 # Aldi Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=aldi-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Aldi Scraper API** lets you extract public data from Aldi as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Aldi Product API** — Aldi Product API: fetch full product page data from an Aldi URL or path slug.
-- **Aldi Search API** — Aldi Search API: list products from an Aldi category page URL or path across FR, DE, NL and Canarias shops.
+- **Aldi Product API** — Get one Aldi product from its URL or path: price, pack size, brand, images and description, to monitor prices and fill a catalogue.
+- **Aldi Search API** — List the products of an Aldi category page (France, Germany, Netherlands, Canary Islands) with prices and images to track the assortment.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Aldi Product API](#aldi-product-api) | `/v2/aldi/product` | 100 | Aldi Product API |
-| [Aldi Search API](#aldi-search-api) | `/v2/aldi/search` | 100 | Aldi Search API |
+| [Aldi Product API](#aldi-product-api) | `/v2/aldi/product` | 100 | Get one Aldi product from its URL or path |
+| [Aldi Search API](#aldi-search-api) | `/v2/aldi/search` | 100 | List the products of an Aldi category page (France, Germany, Netherlands, Canary Islands) with prices and images to track the assortment. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=aldi-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Aldi Product API
 
-Aldi Product API: fetch full product page data from an Aldi URL or path slug. Returns pricing, images, description, category and cooling flags.
+Get one Aldi product from its URL or path: price, pack size, brand, images and description, to monitor prices and fill a catalogue.
 
 `GET | POST https://api.piloterr.com/v2/aldi/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,9 +55,9 @@ Aldi Product API: fetch full product page data from an Aldi URL or path slug. Re
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Aldi product page URL or site path slug. |
-| `region` | string | — | Target country when `query` is a path only (default: `fr`). Ignored for full product URLs. |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | Aldi product page URL or path. A product number alone is not accepted. |
+| `region` | string | — | Store used when `query` is a path: `fr` (default), `de`, `nl` or `es-can`. Ignored for a full URL. |
+| `return_page_source` | boolean | — | When `true`, return the page HTML as `{"result": "..."}` instead of parsed data. Defaults to `false`. |
 
 ### Python example
 
@@ -70,7 +70,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/aldi/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "fiches-produits/filets-danchois-marines-6806.html",
+        "query": "https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html",
     },
     timeout=120,
 )
@@ -101,7 +101,7 @@ type AldiProduct = {
 };
 
 const params = new URLSearchParams({
-  "query": "fiches-produits/filets-danchois-marines-6806.html",
+  "query": "https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/aldi/product?${params}`, {
@@ -122,7 +122,7 @@ POST https://api.piloterr.com/v2/aldi/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "fiches-produits/filets-danchois-marines-6806.html"}
+{"query": "https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html"}
 ```
 </details>
 
@@ -137,12 +137,12 @@ Example response from the API reference, abridged — real values depend on the 
   "price": 1.99,
   "title": "FILETS D'ANCHOIS MARINÉS",
   "images": [
-    "https://s7g10.scene7.com/is/image/aldinord/6806.main.1.fr_fr.All.anchois",
-    "https://s7g10.scene7.com/is/image/aldinord/6806_FILETS_ANCHOIS_MARINES_AIL"
+    "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/products/pac/2025/cw_03/6806.main.1.fr_fr.All.anchois.png",
+    "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/marcom/logos/product-related/logo-msc-peche-durable/Label_peche_durable_msc.png"
   ],
   "category": "73-poisson",
   "currency": "EUR",
-  "image_url": "https://s7g10.scene7.com/is/image/aldinord/6806.main.1.fr_fr.All.anchois",
+  "image_url": "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/products/pac/2025/cw_03/6806.main.1.fr_fr.All.anchois.png",
   "is_cooling": true,
   "product_id": "6806",
   "sales_unit": "100 g",
@@ -156,24 +156,24 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `brand` | string |  |
-| `price` | number |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `category` | string |  |
-| `currency` | string |  |
-| `image_url` | string |  |
-| `is_cooling` | boolean |  |
-| `product_id` | string |  |
-| `sales_unit` | string |  |
-| `description` | string |  |
-| `product_slug` | string |  |
-| `short_description` | string |  |
+| `url` | string | Product page URL. |
+| `brand` | string | Brand, when shown. |
+| `price` | number | Current price. |
+| `title` | string | Product name. |
+| `images` | string[] | Image URLs, including quality labels; present when there is more than one. |
+| `category` | string | Category value written on the product page. |
+| `currency` | string | Price currency (EUR). |
+| `image_url` | string | Main image URL. |
+| `is_cooling` | boolean | Whether the product is sold chilled, when the page says. |
+| `product_id` | string | Aldi product number. |
+| `sales_unit` | string | Pack size or selling unit. |
+| `description` | string | Product description, when shown. |
+| `product_slug` | string | Last part of the product URL. |
+| `short_description` | string | Short text under the title, when shown. |
 
 ## Aldi Search API
 
-Aldi Search API: list products from an Aldi category page URL or path across FR, DE, NL and Canarias shops. Returns prices, thumbnails and pagination.
+List the products of an Aldi category page (France, Germany, Netherlands, Canary Islands) with prices and images to track the assortment.
 
 `GET | POST https://api.piloterr.com/v2/aldi/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -181,10 +181,10 @@ Aldi Search API: list products from an Aldi category page URL or path across FR,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Aldi category page URL or site path. |
-| `region` | string | — | Target country when `query` is a path only (default: `fr`). |
-| `page` | number | — | 1-based page number override (default: read from URL or `1`). |
-| `return_page_source` | boolean | — | When `true`, return the raw HTML page source as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | URL or path of an Aldi category page that lists products (not a keyword, not a product page). |
+| `region` | string | — | Store used when `query` is a path: `fr` (default), `de`, `nl` or `es-can`. A full URL sets the store by itself. |
+| `page` | number | — | Page number, 1 by default. A category is returned whole in one answer, so leave it unset. |
+| `return_page_source` | boolean | — | When `true`, return the page HTML as `{"result": "..."}` instead of parsed data. Defaults to `false`. |
 
 ### Python example
 
@@ -271,26 +271,42 @@ Example response from the API reference, abridged — real values depend on the 
       "url": "https://www.aldi.fr/fiches-produits/dos-de-cabillaud-9855.html",
       "brand": "GOLDEN SEAFOOD®",
       "price": 9.99,
-      "title": "Dos de cabillaud",
+      "title": "DOS DE CABILLAUD",
       "images": [
-        "https://s7g10.scene7.com/is/image/aldinord/9855.main.01.freezer.gp2024",
-        "https://s7g10.scene7.com/is/image/aldinord/Label_peche_durable_msc"
+        "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/products/pac/2025/cw_29/9855.main.1.fr_fr.All.doscabillaud.png",
+        "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/marcom/logos/product-related/logo-msc-peche-durable/Label_peche_durable_msc.png"
       ],
       "category": "Viandes et poissons > Poissons et crustacés",
       "currency": "EUR",
-      "image_url": "https://s7g10.scene7.com/is/image/aldinord/9855.main.01.freezer.gp2024",
+      "image_url": "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/products/pac/2025/cw_29/9855.main.1.fr_fr.All.doscabillaud.png",
       "product_id": "9855",
       "sales_unit": "540G",
       "product_slug": "dos-de-cabillaud-9855",
-      "short_description": "Régalez-vous avec notre délicieux dos de cabillaud…"
+      "short_description": "Régalez-vous avec notre délicieux dos de cabillaud GOLDEN SEAFOOD®. Qualité exceptionnelle à prix discount chez ALDI. Parfait pour tous v…"
+    },
+    {
+      "url": "https://www.aldi.fr/fiches-produits/huitres-fines-de-claires-marennes-oleron-8968.html",
+      "price": 11.99,
+      "title": "HUÎTRES FINES DE CLAIRES MARENNES OLÉRON",
+      "images": [
+        "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/products/pac/2026/cw53/8968.main.1.fr_fr.All.huitres-WEB.png",
+        "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/marcom/logos/product-related/logo-igp---aop/LOGO_IGP.png"
+      ],
+      "category": "Viandes et poissons > Poissons et crustacés",
+      "currency": "EUR",
+      "image_url": "https://prd.an-pcm.com/dam/asset-migration/aem-assets/france/products/pac/2026/cw53/8968.main.1.fr_fr.All.huitres-WEB.png",
+      "product_id": "8968",
+      "sales_unit": "La bourriche de 2 kg",
+      "product_slug": "huitres-fines-de-claires-marennes-oleron-8968",
+      "short_description": "Calibre N°3. 24 pièces minimum."
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 46,
+    "per_page": 59,
     "total_pages": 1,
-    "total_results": 46
+    "total_results": 59
   }
 }
 ```
@@ -299,7 +315,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the category: product_id, title, url, image_url, price, currency, and when shown brand, sales_unit, short_description, category, product_slug, image |
 | `results[].url` | string |  |
 | `results[].brand` | string |  |
 | `results[].price` | number |  |
@@ -312,7 +328,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].sales_unit` | string |  |
 | `results[].product_slug` | string |  |
 | `results[].short_description` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -346,7 +362,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Aldi plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Aldi plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=aldi-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -362,7 +378,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/aldi/product` **100**, `/v2/aldi/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/aldi/product` **100**, `/v2/aldi/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=aldi-scraper) for plans.
 
 ### What data does the Aldi API return?
 
@@ -413,20 +429,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=aldi-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=aldi-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=aldi-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=aldi-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Aldi is a trademark of its respective owner. This repository is not affiliated with or endorsed by Aldi. Examples are released under the MIT license.</sub>

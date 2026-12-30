@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/aldi/product")
-uri.query = URI.encode_www_form('query' => 'fiches-produits/filets-danchois-marines-6806.html')
+uri.query = URI.encode_www_form('query' => 'https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "fiches-produits/filets-danchois-marines-6806.html",
+  "query": "https://www.aldi.fr/fiches-produits/filets-danchois-marines-6806.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/aldi/product?${params}`, {
